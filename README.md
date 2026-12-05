@@ -66,3 +66,12 @@ See [docs/TECHNICAL.md](docs/TECHNICAL.md). The sources are in `src/`, and
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+Copyright (c) 2026 quatric
+
+
+---
+
+## Contact
+
+- Discord: https://discord.gg/GDsUqK498S
