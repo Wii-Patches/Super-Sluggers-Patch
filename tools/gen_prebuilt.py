@@ -6,6 +6,7 @@
 Defaults to work/main.orig.dol.  The JSON is what the patcher ships and reads;
 end users do not need any game files here.
 """
+
 import json
 import os
 import sys
@@ -16,22 +17,22 @@ from dol import Dol
 from features import PREBUILT, dump
 import sluggers
 
-REGION = 'RMBE01'
+REGION = "RMBE01"
 
 
 def main():
-    path = os.environ.get('SLUGGERS_DOL') or os.path.join(HERE, '..', 'work', 'main.orig.dol')
+    path = os.environ.get("SLUGGERS_DOL") or os.path.join(HERE, "..", "work", "main.orig.dol")
     if not os.path.exists(path):
-        sys.exit('set SLUGGERS_DOL=<path to the retail main.dol>')
+        sys.exit("set SLUGGERS_DOL=<path to the retail main.dol>")
     dol = Dol(path)
     f = sluggers.controllers(dol)
     os.makedirs(PREBUILT, exist_ok=True)
-    out = os.path.join(PREBUILT, 'ctl_%s.json' % REGION)
-    with open(out, 'w') as fh:
+    out = os.path.join(PREBUILT, "ctl_%s.json" % REGION)
+    with open(out, "w") as fh:
         json.dump(dump(f), fh, indent=1)
-        fh.write('\n')
-    print('ctl %s  %d ops -> %s' % (REGION, len(f.ops), os.path.relpath(out)))
+        fh.write("\n")
+    print("ctl %s  %d ops -> %s" % (REGION, len(f.ops), os.path.relpath(out)))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
