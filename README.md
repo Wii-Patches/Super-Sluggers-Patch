@@ -67,7 +67,7 @@ See [docs/TECHNICAL.md](docs/TECHNICAL.md). The sources are in `src/`, and
 
 MIT, see [LICENSE](LICENSE).
 
-Copyright (c) 2026 quatric
+Copyright (c) 2026-2027 quatric
 
 
 ---
